@@ -1,0 +1,124 @@
+<div class="min-h-screen bg-[#FDFDFC] text-gray-800">
+  <header class="w-full h-2 bg-orange-500"></header>
+
+  <main class="container mx-auto px-6 py-12 md:py-20">
+    
+    @if (!analysisResult() && !isLoading()) {
+      <div class="grid md:grid-cols-2 gap-16 items-center">
+        <div class="prose max-w-lg">
+          <p class="text-sm font-semibold tracking-widest text-gray-500 uppercase">Career Architecture</p>
+          <h1 class="font-serif text-5xl md:text-6xl font-bold leading-tight">Your Resume.<br><span class="text-orange-500">Precision Built.</span></h1>
+          <p class="text-lg text-gray-600">
+            Analyze your resume against industry-standard ATS systems. Get actionable insights on keyword matching, section structure, and format compatibility—all powered by advanced AI.
+          </p>
+          <div class="flex flex-wrap gap-x-6 gap-y-2 mt-6 text-gray-700">
+            <span class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-green-500" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>PDF & DOCX Support</span>
+            <span class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-green-500" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>AI-Powered Analysis</span>
+            <span class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-green-500" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>Instant Results</span>
+          </div>
+        </div>
+        <div class="hidden md:block">
+          <img src="https://picsum.photos/seed/office/600/400" alt="Modern office interior" class="rounded-lg shadow-xl">
+        </div>
+      </div>
+
+      <div class="mt-16 bg-white p-8 md:p-12 rounded-lg shadow-2xl max-w-4xl mx-auto border border-gray-100">
+        <h2 class="text-3xl font-bold text-center mb-8">Start Your Analysis</h2>
+        <div class="space-y-6">
+          <div>
+            <label
+              (dragover)="onDragOver($event)"
+              (dragleave)="onDragLeave($event)"
+              (drop)="onDrop($event)"
+              [class.border-orange-500]="isDragging()"
+              [class.bg-orange-50]="isDragging()"
+              class="flex justify-center w-full h-48 px-4 transition bg-white border-2 border-gray-300 border-dashed rounded-md appearance-none cursor-pointer hover:border-gray-400 focus:outline-none">
+              <span class="flex flex-col items-center justify-center space-x-2">
+                 @if(resumeFile()) {
+                  <div class="text-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 mx-auto text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span class="font-medium text-gray-600">{{ resumeFile()?.file.name }}</span>
+                    <span class="text-xs text-gray-500">Ready for analysis</span>
+                  </div>
+                 } @else {
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4
+ 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                  </svg>
+                  <span class="font-medium text-gray-600">
+                    Drag & Drop your resume here
+                    <span class="text-orange-500 underline"> or click to browse</span>
+                  </span>
+                  <span class="text-xs text-gray-500">PDF, DOCX, or TXT</span>
+                 }
+              </span>
+              <input type="file" name="file_upload" class="hidden" (change)="onFileSelected($event)" accept=".pdf,.docx,.txt">
+            </label>
+            @if(error() && !resumeFile()) {
+              <p class="text-red-500 text-sm mt-2">{{ error() }}</p>
+            }
+          </div>
+          <div>
+            <label for="job-description" class="block text-sm font-medium text-gray-700">Job Description (Optional)</label>
+            <textarea 
+              id="job-description" 
+              [value]="jobDescription()"
+              (input)="onJobDescriptionChange($event)"
+              rows="6" 
+              class="mt-1 block w-full rounded-md border-gray-300 bg-white text-gray-900 shadow-sm transition focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 sm:text-sm placeholder:text-gray-500" 
+              placeholder="Paste the job description here to check keyword matching..."></textarea>
+          </div>
+          <div>
+            <button 
+              (click)="analyze()" 
+              [disabled]="!resumeFile()"
+              class="w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-orange-500 hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors">
+              Analyze Resume &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    } @else {
+      @if (isLoading()) {
+        <div class="flex flex-col items-center justify-center text-center h-96">
+          <div class="animate-spin rounded-full h-16 w-16 border-b-4 border-orange-500"></div>
+          <p class="mt-4 text-xl font-medium text-gray-600">Analyzing your resume...</p>
+          <p class="text-gray-500">This may take a moment.</p>
+        </div>
+      } @else if (error()) {
+         <div class="text-center max-w-2xl mx-auto">
+           <h2 class="text-2xl font-bold text-red-600">Analysis Failed</h2>
+           <p class="mt-2 text-gray-600 bg-red-50 p-4 rounded-md">{{ error() }}</p>
+           <button (click)="startNewAnalysis()" class="mt-6 py-2 px-6 bg-orange-500 text-white font-semibold rounded-md hover:bg-orange-600">Try Again</button>
+         </div>
+      } @else if (analysisResult()) {
+        <app-analysis-result [result]="analysisResult()!" (reset)="startNewAnalysis()"></app-analysis-result>
+      }
+    }
+
+    @if (!analysisResult() && !isLoading()){
+      <section class="text-center mt-24">
+        <h2 class="text-3xl font-bold mb-4">How It Works</h2>
+        <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto mt-12">
+          <div class="flex flex-col items-center">
+            <div class="flex items-center justify-center h-16 w-16 rounded-full bg-orange-500 text-white text-2xl font-bold mb-4">1</div>
+            <h3 class="text-xl font-semibold mb-2">Upload Resume</h3>
+            <p class="text-gray-600">Upload your resume in PDF or DOCX format along with the job description.</p>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="flex items-center justify-center h-16 w-16 rounded-full bg-orange-500 text-white text-2xl font-bold mb-4">2</div>
+            <h3 class="text-xl font-semibold mb-2">AI Analysis</h3>
+            <p class="text-gray-600">Our AI scans for keywords, sections, and overall ATS compatibility.</p>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="flex items-center justify-center h-16 w-16 rounded-full bg-orange-500 text-white text-2xl font-bold mb-4">3</div>
+            <h3 class="text-xl font-semibold mb-2">Get Results</h3>
+            <p class="text-gray-600">Receive detailed feedback and actionable recommendations to improve.</p>
+          </div>
+        </div>
+      </section>
+    }
+  </main>
+</div>
